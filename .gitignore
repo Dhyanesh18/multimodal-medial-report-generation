@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.env
+*.pth
+*.pt
+
+# Data (DVC-tracked)
+data/raw/
+data/processed/
+
+# MLflow
+mlruns/
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/*.ipynb
+
+# Env
+.conda/
+*.conda
+env/
+venv/
+
+# DVC
+.dvc/cache/
+.dvc/tmp/
+
+# Docker
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,53 @@
+project:
+  name: multimodal-medical-report-generation
+  seed: 42
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  image_size: 224
+  max_report_length: 256
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+model:
+  use_image: true
+  use_ehr: true
+  visual_encoder:
+    backbone: densenet121
+    pretrained: true
+    feature_dim: 1024      # DenseNet-121 final feature dim
+    spatial_dim: 7         # 7x7 spatial grid after avg pool removed
+  ehr_encoder:
+    vocab_size: 512        # symptom/condition token vocab
+    embed_dim: 128
+    hidden_dim: 256
+    output_dim: 256
+  cross_attention:
+    num_heads: 8
+    dropout: 0.1
+  decoder:
+    pretrained_model: gpt2
+    max_length: 256
+    num_beams: 4
+
+training:
+  batch_size: 16
+  num_epochs: 30
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_steps: 500
+  gradient_clip: 1.0
+  checkpoint_dir: checkpoints/
+  log_every_n_steps: 50
+
+mlflow:
+  tracking_uri: mlruns/
+  experiment_name: report-generation
+
+evaluation:
+  metrics:
+    - rouge_l
+    - cider
+    - bleu_4

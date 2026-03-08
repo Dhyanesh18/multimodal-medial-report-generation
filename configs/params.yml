@@ -1,0 +1,14 @@
+preprocess:
+  image_size: 224
+  normalize_mean: [0.485, 0.456, 0.406]   # ImageNet mean
+  normalize_std: [0.229, 0.224, 0.225]    # ImageNet std
+
+ehr:
+  max_symptoms: 10
+  max_conditions: 10
+
+split:
+  train: 0.8
+  val: 0.1
+  test: 0.1
+  seed: 42
