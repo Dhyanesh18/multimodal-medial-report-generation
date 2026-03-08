@@ -1,0 +1,30 @@
+stages:
+  preprocess_images:
+    cmd: python src/data/preprocess_images.py
+    deps:
+      - src/data/preprocess_images.py
+      - data/raw/images
+    params:
+      - configs/params.yml:
+          - preprocess.image_size
+          - preprocess.normalize_mean
+          - preprocess.normalize_std
+          - split.train
+          - split.val
+          - split.test
+          - split.seed
+    outs:
+      - data/processed/image_tensors
+      - data/processed/image_manifest.csv
+
+  extract_ehr:
+    cmd: python src/data/extract_ehr.py
+    deps:
+      - src/data/extract_ehr.py
+      - data/raw/reports
+    params:
+      - configs/params.yml:
+          - ehr.max_symptoms
+          - ehr.max_conditions
+    outs:
+      - data/processed/ehr_data.csv
